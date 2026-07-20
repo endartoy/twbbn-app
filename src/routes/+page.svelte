@@ -6,7 +6,7 @@
 	import { onDestroy } from "svelte";
 	import { fade, slide } from "svelte/transition";
 
-    // 
+    //
     import placeHolder from "$lib/assets/image-.png";
 
     // Frame
@@ -139,7 +139,7 @@
 
         lastX = event.clientX
         lastY = event.clientY
-    } 
+    }
 
     const mouseUp = () => {
         isDrag = false
@@ -283,7 +283,7 @@
                 canvasCrop.height = height
 
                 // Clear canvas and set size
-                ctxCrop.clearRect(0, 0, width, height); 
+                ctxCrop.clearRect(0, 0, width, height);
 
                 // center image
                 const canvasRatio = width / height
@@ -305,10 +305,10 @@
 
                 // Draw Image
                 ctxCrop.drawImage(
-                    imageSrc,                   // image source 
+                    imageSrc,                   // image source
                     sx, sy, sWidth, sHeight,    // full image with zoom
-                    offsetX, 
-                    offsetY, 
+                    offsetX,
+                    offsetY,
                     width,         // canvas width
                     height         // canvas height
                 )
@@ -329,7 +329,7 @@
 
             loadingState.show()
             Promise.all([
-                loadImage(selectedFrame.url), 
+                loadImage(selectedFrame.url),
                 loadImage(selectedFrame.url_bg)
             ])
             .then(([frm, frm_bg]: [HTMLImageElement, HTMLImageElement]) => {
@@ -341,7 +341,7 @@
                 canvas.width = width
                 canvas.height = height
 
-                ctx.clearRect(0, 0, width, height); 
+                ctx.clearRect(0, 0, width, height);
 
                 ctx.drawImage(frm_bg, 0, 0, width, height)
                 ctx.drawImage(canvasCrop, 0, 0, width, height)
@@ -431,7 +431,7 @@
                     <h4 class="title">{frame.title}</h4>
                 </div>
             {/each}
-        </div>    
+        </div>
     {/if}
 
     <!-- Crop -->
@@ -447,14 +447,14 @@
                         <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
                         <img class="upload-plachoder" src={placeHolder} onclick={() => imageInput.click()} alt="placaholder" transition:fade={{delay: 60}} />
                     {/if}
-                    
+
                     <img class="frame" src={selectedFrame.url} alt="frame material" transition:fade={{delay: 60}} />
                 </div>
             </div>
 
             <div class="col-xs-12 col-lg-6">
                 {#if imageURL}
-                    <div class="row" transition:slide={{delay: 60}}>         
+                    <div class="row" transition:slide={{delay: 60}}>
                         <fieldset class="col-xs-12">
                             <label>
                                 ZOOM
@@ -499,7 +499,7 @@
 {/if}
 
 <!-- Input Image -->
-<input type="file" bind:files={image} bind:this={imageInput} accept="image/*" class="input-image" required>
+<input type="file" bind:files={image} bind:this={imageInput} accept="image/*" capture="environment" class="input-image" required>
 
 <!-- Hidden Canvas for Final Image -->
 <canvas bind:this={canvas} class="image-final"> </canvas>
@@ -517,7 +517,7 @@
 
     footer {
         position: fixed;
-        width: 100%;   
+        width: 100%;
         bottom: 0;
         left: 0;
         background-color: white;
@@ -549,7 +549,7 @@
             padding: 0.5rem;
             border-radius: 0.5em;
         }
-        
+
         >img {
             width: 100%;
             height: 100%;
